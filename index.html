@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SFS AR Konfigurator</title>
+
+  <script
+    type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>SFS AR Konfigurator</h1>
+
+    <model-viewer
+      id="viewer"
+      src="models/toolcar-5.glb"
+      ios-src="models/toolcar-5.usdz"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      camera-controls
+      shadow-intensity="0.6"
+      exposure="0.45"
+      environment-image="legacy"
+      camera-orbit="0deg 90deg 6m"
+      field-of-view="35deg"
+      style="width:100%; height:650px; background:#f3f3f3; border-radius:20px;">
+    </model-viewer>
+
+    <div class="buttons">
+      <button onclick="toggleDoors()">Schrank öffnen / schliessen</button>
+      <button onclick="changeColor('black')">Schwarz</button>
+      <button onclick="changeColor('grey')">Grau</button>
+      <button onclick="changeColor('white')">Weiss</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
